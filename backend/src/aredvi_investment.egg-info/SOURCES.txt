@@ -1,0 +1,8 @@
+README.md
+pyproject.toml
+backend/src/aredvi_investment.egg-info/PKG-INFO
+backend/src/aredvi_investment.egg-info/SOURCES.txt
+backend/src/aredvi_investment.egg-info/dependency_links.txt
+backend/src/aredvi_investment.egg-info/top_level.txt
+backend/src/aredvi/__init__.py
+backend/src/aredvi_investment.egg-info/SOURCES.txt
