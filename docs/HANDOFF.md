@@ -1,13 +1,16 @@
-## Latest Session: Day 1 — December 21, 2026
+## Latest Session: Day 2 — December 22, 2026
 
 ### Completed
 
-- Python project packaging configured using `pyproject.toml`.
-- Backend package created under `backend/src/aredvi/`.
-- Editable package installation verified.
-- Pytest configuration established.
-- First TDD exercise completed: stock symbol normalization.
-- RED → GREEN → REFACTOR cycle completed.
+- Reviewed Python modules and packages.
+- Understood the purpose and role of `__init__.py`.
+- Learned absolute and relative imports.
+- Practised relative import navigation using `.` and `..`.
+- Understood Python's import resolution process and the role of `sys.path`.
+- Verified that the editable installation makes the `aredvi` package importable from the active virtual environment.
+- Learned about circular dependencies and why they should be avoided.
+- Understood the importance of one-directional dependencies between application layers.
+- Verified package and module imports using a Python command.
 - Full test suite verified: 3 passed.
 
 ### Current project structure
@@ -38,7 +41,7 @@ aredvi-investment/
 ### Current test status
 
 ```text
-3 passed
+3 passed in 0.10s
 ```
 
 ### Important implementation
@@ -47,11 +50,27 @@ aredvi-investment/
 
 Currently trims surrounding whitespace and converts the symbol to uppercase.
 
+No application code changes were required during Day 2.
+
+### Import verification
+
+Executed:
+
+```cmd
+python -c "from aredvi.symbols import normalize_symbol; print(normalize_symbol(' msft '))"
+```
+
+Expected and actual output:
+
+```text
+MSFT
+```
+
 ### Next session
 
-Start Day 2 using the approved `EXECUTION_PLAN.md`.
+Start Day 3 — Object-Oriented Programming and Design Fundamentals using the approved `EXECUTION_PLAN.md`.
 
-Do not repeat Day 1 setup or restart the curriculum. Preserve the existing repository structure and implementation.
+Do not repeat Day 1 or Day 2 topics unnecessarily. Preserve the existing repository structure and implementation.
 
 ### Development rules
 

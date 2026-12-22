@@ -54,6 +54,45 @@ Established the Python package structure, editable installation workflow, pytest
 
 None identified during Day 1 verification.
 
+
+
+## Day 2 — Python Modules, Packages and Imports
+
+**Date:** December 22, 2026
+**Status:** Completed
+
+### Learning completed
+
+- Understood Python modules and packages.
+- Understood the purpose of `__init__.py`.
+- Learned absolute and relative imports.
+- Understood `sys.path` and Python import resolution.
+- Practised relative import navigation using `.` and `..`.
+- Understood circular dependencies and why they should be avoided.
+- Learned the importance of one-directional dependencies between application layers.
+
+### Practical verification
+
+Verified package and module imports using:
+
+`python -c "from aredvi.symbols import normalize_symbol; print(normalize_symbol(' msft '))"`
+
+Expected and actual output: `MSFT`
+
+### Test verification
+
+Executed:
+
+`python -m pytest -v`
+
+Result: **3 passed in 0.10s**
+
+No application code changes were required during this session.
+
+### Key learning
+
+Python packages organize modules. Absolute imports use the full package path, while relative imports navigate from the current package. Clear package boundaries and one-directional dependencies help prevent circular dependencies and improve maintainability.
+
 ### Next session
 
-Day 2 — Continue backend foundation according to `EXECUTION_PLAN.md`.
+Day 3 — Object-Oriented Programming and Design Fundamentals.

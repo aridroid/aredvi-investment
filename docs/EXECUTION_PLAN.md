@@ -1,6 +1,6 @@
 # AREDVI Phase 2 — Master Execution Plan
 
-**Document status:** Proposed execution baseline — pending user approval  
+**Document status:** Approved execution baseline — approved December 21, 2026
 **Programme start:** December 21, 2026  
 **Target completion:** May 31, 2027  
 **Curriculum:** 100 sequential development sessions  

@@ -42,8 +42,7 @@ It is primarily a practical engineering and portfolio project. The purpose is to
 The project must nevertheless use real external integrations, real persistence, security, testing, observability and deployment practices. It must not become a toy application consisting only of mocked responses.
 
 ## Non-negotiable project constraints
-
-1. The programme runs from January through May 2027. Do not extend the deadline.
+1. The main programme runs from January through May 2027. Initial preparation started December 21, 2026. Do not extend the deadline.
 2. The public REST API inventory has a maximum of **41 operations**. Do not add endpoints or expand the API scope.
 3. The project focuses on approximately 10–20 US stocks.
 4. Do not purchase a paid market-data API subscription for this learning project.
