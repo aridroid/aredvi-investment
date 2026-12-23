@@ -1,17 +1,20 @@
-## Latest Session: Day 2 — December 22, 2026
+
+## Latest Session: Day 3 — December 23, 2026
 
 ### Completed
 
-- Reviewed Python modules and packages.
-- Understood the purpose and role of `__init__.py`.
-- Learned absolute and relative imports.
-- Practised relative import navigation using `.` and `..`.
-- Understood Python's import resolution process and the role of `sys.path`.
-- Verified that the editable installation makes the `aredvi` package importable from the active virtual environment.
-- Learned about circular dependencies and why they should be avoided.
-- Understood the importance of one-directional dependencies between application layers.
-- Verified package and module imports using a Python command.
-- Full test suite verified: 3 passed.
+- Learned the fundamentals of Object-Oriented Programming (OOP), including classes and objects.
+- Understood encapsulation and how to protect business rules inside a class.
+- Implemented a `Stock` class with price validation.
+- Understood composition and the HAS-A relationship.
+- Compared inheritance and composition and understood when each approach is appropriate.
+- Learned about Python Protocols and structural typing.
+- Understood dependency inversion and the importance of depending on abstractions rather than concrete implementations.
+- Practised dependency injection through constructor parameters.
+- Implemented a `StockPriceService` using an injected price provider.
+- Created a `FakePriceProvider` to test service behaviour without an external API.
+- Applied TDD using the RED → GREEN approach.
+- Full test suite verified: 6 passed.
 
 ### Current project structure
 
@@ -21,10 +24,12 @@ aredvi-investment/
 │   └── src/
 │       └── aredvi/
 │           ├── __init__.py
-│           └── symbols.py
+│           ├── symbols.py
+│           └── stocks.py
 ├── tests/
 │   ├── unit/
-│   │   └── test_symbols.py
+│   │   ├── test_symbols.py
+│   │   └── test_stocks.py
 │   └── integration/
 ├── pyproject.toml
 ├── requirements-dev.txt
@@ -41,36 +46,42 @@ aredvi-investment/
 ### Current test status
 
 ```text
-3 passed in 0.10s
+6 passed in 0.10s
 ```
 
 ### Important implementation
 
-`aredvi.symbols.normalize_symbol(symbol: str) -> str`
+`aredvi.stocks.Stock`
 
-Currently trims surrounding whitespace and converts the symbol to uppercase.
+Represents a stock with a symbol and price. Validates that the price is not negative and raises `ValueError` when the validation fails.
 
-No application code changes were required during Day 2.
+`aredvi.stocks.PriceProvider`
 
-### Import verification
+A Python Protocol defining the `get_price(symbol: str) -> float` contract.
 
-Executed:
+`aredvi.stocks.StockPriceService`
 
-```cmd
-python -c "from aredvi.symbols import normalize_symbol; print(normalize_symbol(' msft '))"
-```
+Uses constructor dependency injection to receive a price provider. Retrieves a stock price through the provider and creates a `Stock` object.
 
-Expected and actual output:
+`FakePriceProvider`
 
-```text
-MSFT
-```
+A test implementation used to verify provider interaction without requiring an external API.
+
+### TDD verification
+
+Implemented and verified:
+
+- Negative stock price validation.
+- Valid stock creation.
+- Stock price retrieval through the injected provider.
+- Verification that the requested stock symbol is forwarded to the provider.
+- Full project test suite: 6 passed.
 
 ### Next session
 
-Start Day 3 — Object-Oriented Programming and Design Fundamentals using the approved `EXECUTION_PLAN.md`.
+Start Day 4 — Type Hints, Collections and Generics Fundamentals, Pydantic Models, Validation and Data Contracts using the approved `EXECUTION_PLAN.md`.
 
-Do not repeat Day 1 or Day 2 topics unnecessarily. Preserve the existing repository structure and implementation.
+Do not repeat Day 1, Day 2 or Day 3 topics unnecessarily. Preserve the existing repository structure and implementation.
 
 ### Development rules
 

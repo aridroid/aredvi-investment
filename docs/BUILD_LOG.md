@@ -93,6 +93,66 @@ No application code changes were required during this session.
 
 Python packages organize modules. Absolute imports use the full package path, while relative imports navigate from the current package. Clear package boundaries and one-directional dependencies help prevent circular dependencies and improve maintainability.
 
+## Day 3 — Object-Oriented Programming and Design Fundamentals
+
+**Date:** December 23, 2026  
+**Status:** Completed
+
+### Learning completed
+
+- Understood classes and objects.
+- Learned encapsulation and business-rule validation.
+- Understood composition and the HAS-A relationship.
+- Compared inheritance and composition.
+- Learned Python Protocol and structural typing.
+- Understood dependency inversion.
+- Learned dependency injection through constructor parameters.
+- Understood the importance of depending on abstractions rather than concrete implementations.
+
+### Implementation completed
+
+1. Created `backend/src/aredvi/stocks.py`.
+2. Implemented the `Stock` class:
+   - Stores stock symbol and price.
+   - Rejects negative prices using `ValueError`.
+3. Implemented the `PriceProvider` Protocol:
+   - Defines the `get_price(symbol: str) -> float` contract.
+4. Implemented the `StockPriceService` class:
+   - Receives a provider through constructor dependency injection.
+   - Retrieves stock prices through the provider.
+   - Creates and returns a `Stock` object.
+5. Created `tests/unit/test_stocks.py`.
+6. Implemented `FakePriceProvider` for testing provider interaction without an external API.
+
+### TDD exercise
+
+Implemented stock object validation and provider-based price retrieval using RED → GREEN.
+
+- RED: Confirmed that negative stock prices were not rejected.
+- GREEN: Added validation to the `Stock` class and verified that negative prices raise `ValueError`.
+- Added a test to verify that valid stock prices are accepted.
+- RED: Confirmed that `StockPriceService` did not have the `get_stock()` method.
+- GREEN: Implemented `get_stock()` to retrieve the price through the injected provider and create a `Stock` object.
+- Added verification that the requested stock symbol is correctly passed to the provider.
+- Verified that all Day 3 tests pass.
+
+### Verification results
+
+- Python: 3.13.1
+- Pytest: 9.1.1
+- Focused Day 3 tests: 3 passed
+- Full project test suite: 6 passed
+- Negative-price validation: Successful
+- Provider interaction verification: Successful
+
+### Key learning
+
+Applied OOP through a small stock-price service. `Stock` encapsulates business validation, `StockPriceService` demonstrates composition and constructor dependency injection, and `PriceProvider` provides an abstraction that allows different provider implementations.
+
+### Outstanding issues
+
+No issues identified within the verified Day 3 scope.
+
 ### Next session
 
-Day 3 — Object-Oriented Programming and Design Fundamentals.
+Day 4 — Type Hints, Collections and Generics Fundamentals, Pydantic Models, Validation and Data Contracts.
