@@ -3,3 +3,4 @@ Name: aredvi-investment
 Version: 0.1.0
 Summary: AREDVI Picks - Stock Research and Intelligence Platform
 Requires-Python: >=3.13
+Requires-Dist: pydantic<3.0,>=2.0

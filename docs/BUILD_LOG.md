@@ -153,6 +153,96 @@ Applied OOP through a small stock-price service. `Stock` encapsulates business v
 
 No issues identified within the verified Day 3 scope.
 
+**Date:** December 24, 2026  
+**Status:** Completed
+
+### Learning completed
+
+- Understood Python type hints for function parameters and return values.
+- Learned Python collection type annotations:
+  - `list[str]`
+  - `tuple[str, float]`
+  - `dict[str, float]`
+  - `set[str]`
+- Understood generics and reusable type definitions using `TypeVar`.
+- Learned the difference between static type hints and runtime validation.
+- Understood Pydantic and the purpose of `BaseModel`.
+- Learned Pydantic field validation using `Field`.
+- Understood normal validation versus strict validation.
+- Learned Pydantic type coercion and its behaviour with numeric strings, integers and booleans.
+- Understood nested Pydantic models and collection-level constraints.
+- Learned how data contracts protect application boundaries from invalid input.
+
+### Dependency setup
+
+1. Added Pydantic as a runtime project dependency in `pyproject.toml`.
+2. Installed the project in editable mode using:
+
+   `python -m pip install -e .`
+
+3. Verified Pydantic installation:
+   - Pydantic version: 2.14.4
+   - Import verification: Successful
+
+### Implementation completed
+
+1. Created `backend/src/aredvi/schemas.py`.
+2. Implemented the `StockInput` Pydantic model:
+   - Defines the required `symbol` field as a string.
+   - Defines the `price` field as a float.
+   - Enforces a non-negative price using `Field(ge=0, strict=True)`.
+   - Rejects boolean and string prices under strict validation.
+   - Accepts integer prices and converts them to floats.
+3. Implemented the `StockBatch` Pydantic model:
+   - Contains a collection of `StockInput` objects using `list[StockInput]`.
+   - Enforces a minimum collection size of one using `Field(min_length=1)`.
+   - Validates individual stock records through the nested `StockInput` model.
+4. Created `tests/unit/test_stock_schemas.py`.
+5. Created `tests/unit/test_stock_batch.py`.
+
+### TDD exercises
+
+Implemented and tested Pydantic data contracts using RED → GREEN → REFACTOR.
+
+**StockInput tests:**
+
+- Valid stock data is accepted.
+- Negative prices are rejected.
+- Missing symbols are rejected.
+- Invalid numeric strings are rejected.
+- Boolean prices are rejected.
+- Integer prices are accepted and converted to floats.
+
+Result: **6 tests passed.**
+
+**StockBatch tests:**
+
+- Multiple valid stock records are accepted.
+- A batch containing a negative stock price is rejected.
+- An empty stock collection is rejected.
+
+Result: **3 tests passed.**
+
+### Verification results
+
+- Python: 3.13.1
+- Pytest: 9.1.1
+- Pydantic: 2.14.4
+- Editable project installation: Successful
+- Focused StockInput tests: 6 passed
+- Focused StockBatch tests: 3 passed
+- Full project test suite: **15 passed in 0.26s**
+- Final formatting refactor: Successful
+- Regression verification after refactoring: Successful
+
+### Key learning
+
+Established the distinction between Python type annotations and runtime data validation. Applied Pydantic to create reusable, validated data contracts and nested collections. Practised field-level and collection-level constraints using `Field`, and verified validation behaviour through automated tests.
+
+### Outstanding issues
+
+No issues identified within the verified Day 4 implementation scope.
+
 ### Next session
 
-Day 4 — Type Hints, Collections and Generics Fundamentals, Pydantic Models, Validation and Data Contracts.
+Day 5 — Exception Handling, Context Managers, Configuration, Environment Variables, Logging, Structured Errors and pytest Fixtures.

@@ -8,6 +8,9 @@ name = "aredvi-investment"
 version = "0.1.0"
 description = "AREDVI Picks - Stock Research and Intelligence Platform"
 requires-python = ">=3.13"
+dependencies = [
+    "pydantic>=2.0,<3.0"
+]
 
 [tool.setuptools]
 package-dir = {"" = "backend/src"}

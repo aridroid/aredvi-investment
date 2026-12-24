@@ -244,7 +244,7 @@ Act as a patient but technically rigorous mentor.
 
 This is a continuation of the existing AREDVI Phase 2 programme, not a new project.
 
-We are starting Day 2.
+We are starting Day 4.
 
 First:
 
@@ -254,7 +254,7 @@ First:
 4. Identify whether the Git changes from Day 1 have been committed and pushed. Do not assume they have.
 5. Confirm the exact Day 2 objectives from `EXECUTION_PLAN.md`.
 
-Then guide me through Day 2, one task at a time.
+Then guide me through Day 4, one task at a time.
 
 Do not restart Day 1.
 
