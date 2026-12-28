@@ -54,7 +54,7 @@ Established the Python package structure, editable installation workflow, pytest
 
 None identified during Day 1 verification.
 
-
+---
 
 ## Day 2 — Python Modules, Packages and Imports
 
@@ -92,6 +92,8 @@ No application code changes were required during this session.
 ### Key learning
 
 Python packages organize modules. Absolute imports use the full package path, while relative imports navigate from the current package. Clear package boundaries and one-directional dependencies help prevent circular dependencies and improve maintainability.
+
+---
 
 ## Day 3 — Object-Oriented Programming and Design Fundamentals
 
@@ -152,6 +154,10 @@ Applied OOP through a small stock-price service. `Stock` encapsulates business v
 ### Outstanding issues
 
 No issues identified within the verified Day 3 scope.
+
+---
+
+## Day 4 — Type Hints, Pydantic and Data Contracts
 
 **Date:** December 24, 2026  
 **Status:** Completed
@@ -243,6 +249,117 @@ Established the distinction between Python type annotations and runtime data val
 
 No issues identified within the verified Day 4 implementation scope.
 
+---
+
+## Day 5 — Exception Handling, Context Managers, Configuration and Logging
+
+**Date:** December 28, 2026  
+**Status:** Completed
+
+### Learning completed
+
+- Understood Python exception handling using `try`, `except`, `else`, `finally` and `raise`.
+- Learned exception propagation and how exceptions move through the call stack.
+- Understood why specific exceptions are preferable to generic exception handling.
+- Distinguished domain errors from external dependency failures.
+- Learned how to create custom exception classes by inheriting from `Exception`.
+- Understood the context manager protocol through `__enter__()` and `__exit__()`.
+- Learned how context managers perform cleanup during normal and exceptional execution.
+- Understood exception suppression behaviour in `__exit__()`.
+- Learned environment variables and how `os.getenv()` reads configuration.
+- Practised setting environment variables in Windows Command Prompt.
+- Learned configuration defaults and validation using allowed environment values.
+- Understood logging levels: DEBUG, INFO, WARNING, ERROR and CRITICAL.
+- Learned module-level logging using `logging.getLogger(__name__)`.
+- Understood the difference between exceptions, structured errors and log records.
+- Learned machine-readable error codes and structured exception attributes.
+- Learned pytest fixtures and their default function scope.
+- Practised pytest's `monkeypatch`, `caplog` and `capsys` fixtures.
+
+### Implementation completed
+
+1. Created `backend/src/aredvi/exceptions.py`.
+2. Implemented the `StockNotFoundError` custom exception:
+   - Inherits from Python's `Exception`.
+   - Defines the error code `STOCK_NOT_FOUND`.
+   - Stores the requested stock symbol.
+   - Provides a descriptive exception message.
+3. Created `backend/src/aredvi/context_managers.py`.
+4. Implemented the illustrative `StockResource` context manager:
+   - Implements `__enter__()` and `__exit__()`.
+   - Demonstrates resource opening and cleanup.
+   - Returns `False` from `__exit__()` so exceptions are not suppressed.
+5. Created `backend/src/aredvi/config.py`.
+6. Implemented `get_environment()`:
+   - Reads `AREDVI_ENV` using `os.getenv()`.
+   - Defaults to `development`.
+   - Accepts only `development`, `test` and `production`.
+   - Logs invalid configuration using a module-level logger.
+   - Raises `ValueError` for invalid environment values.
+7. Created the following test files:
+   - `tests/unit/test_exceptions.py`
+   - `tests/unit/test_context_managers.py`
+   - `tests/unit/test_config.py`
+
+### TDD exercises
+
+Implemented and tested custom exceptions, context managers and configuration using RED → GREEN.
+
+**Custom exception tests:**
+
+- Verified that `StockNotFoundError` can be raised.
+- Verified its descriptive message.
+- Verified its structured `code` and `symbol` attributes.
+
+Result: **3 tests passed.**
+
+**Context manager tests:**
+
+- Verified resource opening and closing during normal execution.
+- Verified cleanup when an exception occurs inside the context manager.
+- Verified that exceptions propagate instead of being suppressed.
+
+Result: **2 tests passed.**
+
+**Configuration and logging tests:**
+
+- Verified the default environment is `development`.
+- Verified that a configured environment is returned.
+- Verified that invalid environment values raise `ValueError`.
+- Verified that invalid configuration is logged at ERROR level.
+
+Result: **4 tests passed.**
+
+### Verification results
+
+- Python: 3.13.1
+- Pytest: 9.1.1
+- Pydantic: 2.14.4
+- Focused exception tests: 3 passed
+- Focused context manager tests: 2 passed
+- Focused configuration tests: 4 passed
+- Full project test suite: **24 passed in 1.01s**
+
+Executed:
+
+`python -m pytest -v`
+
+All 24 tests passed successfully.
+
+### Key learning
+
+Established a foundation for handling application exceptions, managing resource cleanup, validating runtime configuration and recording application events through logging.
+
+Understood the distinction between exceptions, structured errors and log records.
+
+Applied pytest fixtures and built-in testing utilities to isolate environment variables, capture logs and verify output.
+
+### Outstanding issues
+
+No issues identified within the verified Day 5 implementation scope.
+
+The `StockResource` context manager is an educational implementation and is not yet a production database or network resource manager.
+
 ### Next session
 
-Day 5 — Exception Handling, Context Managers, Configuration, Environment Variables, Logging, Structured Errors and pytest Fixtures.
+Day 6 — HTTP Client/Server Model, HTTP Request/Response Lifecycle, Methods, Status Codes, Headers, Cookies, Request/Response Bodies and Content Types.

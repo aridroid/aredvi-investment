@@ -1,20 +1,26 @@
-## Latest Session: Day 4 — December 24, 2026
+## Latest Session: Day 5 — December 28, 2026
 
 ### Completed
 
-- Learned Python type hints for function parameters and return values.
-- Practised collection type annotations: `list`, `tuple`, `dict` and `set`.
-- Understood generics and reusable type definitions using `TypeVar`.
-- Understood the difference between static type hints and runtime validation.
-- Learned Pydantic fundamentals and the purpose of `BaseModel`.
-- Implemented runtime validation using Pydantic.
-- Practised normal versus strict validation and type coercion.
-- Understood field constraints using `Field`.
-- Implemented nested Pydantic models using `list[StockInput]`.
-- Applied collection-level validation using `Field(min_length=1)`.
-- Implemented positive and negative validation tests using TDD.
-- Refactored the implementation without changing behaviour.
-- Full project test suite verified: **15 passed**.
+- Learned Python exception handling using `try`, `except`, `else`, `finally` and `raise`.
+- Understood exception propagation and how exceptions move through the call stack.
+- Learned why specific exceptions are preferable to generic exception handling.
+- Distinguished domain errors from external dependency failures.
+- Implemented a custom `StockNotFoundError` exception.
+- Added a structured error code and symbol attribute to the custom exception.
+- Learned the context manager protocol using `__enter__()` and `__exit__()`.
+- Implemented an illustrative `StockResource` context manager.
+- Verified resource cleanup during normal and exceptional execution.
+- Learned environment variables and how `os.getenv()` reads configuration.
+- Implemented environment configuration with a default value.
+- Added validation for allowed environments: `development`, `test` and `production`.
+- Learned logging levels and module-level loggers.
+- Implemented logging for invalid environment configuration.
+- Understood the difference between exceptions, structured errors and log records.
+- Learned pytest fixtures and their default function scope.
+- Practised pytest's `monkeypatch`, `caplog` and `capsys` fixtures.
+- Implemented and tested the new functionality using TDD.
+- Full project test suite verified: **24 passed**.
 
 ### Current project structure
 
@@ -26,17 +32,24 @@ aredvi-investment/
 │           ├── __init__.py
 │           ├── symbols.py
 │           ├── stocks.py
-│           └── schemas.py
+│           ├── schemas.py
+│           ├── exceptions.py
+│           ├── context_managers.py
+│           └── config.py
 ├── tests/
 │   ├── unit/
 │   │   ├── test_symbols.py
 │   │   ├── test_stocks.py
 │   │   ├── test_stock_schemas.py
-│   │   └── test_stock_batch.py
+│   │   ├── test_stock_batch.py
+│   │   ├── test_exceptions.py
+│   │   ├── test_context_managers.py
+│   │   └── test_config.py
 │   └── integration/
 ├── pyproject.toml
 ├── requirements-dev.txt
 └── .gitignore
+```
 
 ### Environment
 
@@ -49,65 +62,86 @@ aredvi-investment/
 ### Current test status
 
 ```text
-15 passed in 0.26s
+24 passed in 1.01s
 ```
 
 ### Important implementation
 
-`aredvi.schemas.StockInput`
+`aredvi.exceptions.StockNotFoundError`
 
-A Pydantic model representing an individual stock input.
+A custom exception representing a stock that cannot be found.
 
-- `symbol`: Required string field.
-- `price`: Required float field.
-- Enforces non-negative prices using `Field(ge=0, strict=True)`.
-- Rejects boolean and string prices under strict validation.
-- Accepts integer prices and converts them to floats.
+- Inherits from Python's `Exception`.
+- Defines the error code `STOCK_NOT_FOUND`.
+- Stores the requested stock symbol.
+- Provides a descriptive exception message.
 
-`aredvi.schemas.StockBatch`
+`aredvi.context_managers.StockResource`
 
-A Pydantic model representing a collection of stock inputs.
+An illustrative context manager demonstrating resource management.
 
-- Contains `stocks: list[StockInput]`.
-- Requires at least one stock using `Field(min_length=1)`.
-- Validates each nested stock through the `StockInput` model.
+- Implements `__enter__()` and `__exit__()`.
+- Demonstrates resource opening and cleanup.
+- Returns `False` from `__exit__()` so exceptions are not suppressed.
+- Used as a learning exercise, not a production database or network resource manager.
+
+`aredvi.config.get_environment()`
+
+A configuration function that reads the application environment.
+
+- Reads `AREDVI_ENV` using `os.getenv()`.
+- Defaults to `development`.
+- Accepts only `development`, `test` and `production`.
+- Logs invalid environment configuration.
+- Raises `ValueError` for invalid environment values.
 
 ### TDD verification
 
 Implemented and verified:
 
-**StockInput:**
-- Valid stock data acceptance.
-- Negative price rejection.
-- Missing symbol rejection.
-- Invalid numeric string rejection.
-- Boolean price rejection.
-- Integer price acceptance and conversion.
+**StockNotFoundError:**
 
-**StockBatch:**
-- Multiple valid stock records accepted.
-- Negative price inside a batch rejected.
-- Empty stock collection rejected.
+- Custom exception can be raised.
+- Exception message is verified.
+- Structured error code is verified.
+- Stock symbol attribute is verified.
 
-**Final full project test suite: 15 passed.**
+**StockResource:**
+
+- Resource opens and closes during normal execution.
+- Resource cleanup occurs when an exception is raised.
+- Exceptions propagate instead of being suppressed.
+
+**Configuration and logging:**
+
+- Default environment is `development`.
+- Configured environment is returned correctly.
+- Invalid environment values are rejected.
+- Invalid configuration is logged at ERROR level.
+
+**Final full project test suite: 24 passed in 1.01s.**
 
 ### Dependency setup
 
-- Added Pydantic as a runtime dependency in `pyproject.toml`.
-- Installed the project in editable mode.
-- Verified Pydantic installation and import.
+- Pydantic remains configured as a runtime dependency in `pyproject.toml`.
+- Project remains installed in editable mode.
+- Verified Python, pytest and Pydantic environment.
 
 ### Git status
 
-- Day 4 implementation and tests verified locally.
-- Git commit and remote push for Day 4: Pending verification.
-- Existing uncommitted documentation files from the previous Git review must be inspected before staging.
+- Current branch: `master`.
+- Local branch is up to date with `origin/master`.
+- Latest commit: `d2fa88b Complete Day 4 Pydantic validation and data contracts`.
+- Day 5 implementation and tests verified locally.
+- Six Day 5 implementation and test files are currently untracked.
+- Day 5 commit and remote push: Pending.
+- Documentation updates must be reviewed and staged together with the Day 5 implementation and tests.
 
 ### Next session
 
-Start Day 5 — Exception Handling, Context Managers, Configuration, Environment Variables, Logging, Structured Errors and pytest Fixtures using the approved `EXECUTION_PLAN.md`.
+Start Day 6 — HTTP Client/Server Model, HTTP Request/Response Lifecycle, Methods, Status Codes, Headers, Cookies, Request/Response Bodies and Content Types using the approved `EXECUTION_PLAN.md`.
 
-Do not repeat Day 1–4 topics unnecessarily. Build on the existing Python and Pydantic implementation.
+Do not repeat Day 1–5 topics unnecessarily. Build on the existing Python, Pydantic, exception handling, configuration and testing foundations.
 
 ### Development rules
 
