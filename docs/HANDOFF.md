@@ -1,26 +1,29 @@
-## Latest Session: Day 5 — December 28, 2026
+## Latest Session: Day 6 — December 29, 2026
 
 ### Completed
 
-- Learned Python exception handling using `try`, `except`, `else`, `finally` and `raise`.
-- Understood exception propagation and how exceptions move through the call stack.
-- Learned why specific exceptions are preferable to generic exception handling.
-- Distinguished domain errors from external dependency failures.
-- Implemented a custom `StockNotFoundError` exception.
-- Added a structured error code and symbol attribute to the custom exception.
-- Learned the context manager protocol using `__enter__()` and `__exit__()`.
-- Implemented an illustrative `StockResource` context manager.
-- Verified resource cleanup during normal and exceptional execution.
-- Learned environment variables and how `os.getenv()` reads configuration.
-- Implemented environment configuration with a default value.
-- Added validation for allowed environments: `development`, `test` and `production`.
-- Learned logging levels and module-level loggers.
-- Implemented logging for invalid environment configuration.
-- Understood the difference between exceptions, structured errors and log records.
-- Learned pytest fixtures and their default function scope.
-- Practised pytest's `monkeypatch`, `caplog` and `capsys` fixtures.
-- Implemented and tested the new functionality using TDD.
-- Full project test suite verified: **24 passed**.
+- Learned HTTP as a communication protocol between clients and servers.
+- Identified HTTP clients, including browsers, React applications, Postman and other applications.
+- Understood that HTTP communication is independent of the programming language or backend framework.
+- Learned the HTTP request/response lifecycle:
+  - Client creates and sends a request.
+  - Server receives and processes the request.
+  - Backend executes the required application logic.
+  - Server creates and sends an HTTP response.
+  - Client processes the response.
+- Understood that HTTP is stateless by default and each request is independent.
+- Learned the purpose and semantics of HTTP methods: GET, POST, PUT, PATCH and DELETE.
+- Learned HTTP status-code classes and common status codes: 200, 201, 204, 400, 401, 403, 404, 409, 422, 500, 502, 503 and 504.
+- Understood HTTP headers as request/response metadata.
+- Learned the purpose of Accept, Content-Type, Authorization, Cache-Control and User-Agent.
+- Learned how browser cookies can carry session information between requests.
+- Understood the HttpOnly, Secure and SameSite cookie attributes.
+- Learned the difference between request bodies and response bodies.
+- Learned common content types, including application/json, text/plain, text/html, image/png and application/pdf.
+- Understood the distinction between Accept (the response format the client can accept) and Content-Type (the format of the body being sent).
+- Completed the HTTP headers knowledge check: **4/4 correct**.
+- Completed the final Day 6 assessment: **5/5 correct**.
+- Completed an AREDVI watchlist request/response exercise using POST, a JSON request body, application/json and 201 Created.
 
 ### Current project structure
 
@@ -65,91 +68,70 @@ aredvi-investment/
 24 passed in 1.01s
 ```
 
+Day 6 did not change application code, so no new automated test run was required. The result above is the last recorded full project test run from Day 5.
+
 ### Important implementation
 
-`aredvi.exceptions.StockNotFoundError`
+No application code was added or changed during Day 6.
 
-A custom exception representing a stock that cannot be found.
-
-- Inherits from Python's `Exception`.
-- Defines the error code `STOCK_NOT_FOUND`.
-- Stores the requested stock symbol.
-- Provides a descriptive exception message.
-
-`aredvi.context_managers.StockResource`
-
-An illustrative context manager demonstrating resource management.
-
-- Implements `__enter__()` and `__exit__()`.
-- Demonstrates resource opening and cleanup.
-- Returns `False` from `__exit__()` so exceptions are not suppressed.
-- Used as a learning exercise, not a production database or network resource manager.
-
-`aredvi.config.get_environment()`
-
-A configuration function that reads the application environment.
-
-- Reads `AREDVI_ENV` using `os.getenv()`.
-- Defaults to `development`.
-- Accepts only `development`, `test` and `production`.
-- Logs invalid environment configuration.
-- Raises `ValueError` for invalid environment values.
+Day 6 was a conceptual HTTP fundamentals session supported by request/response examples, knowledge checks and an AREDVI watchlist exercise. No FastAPI routes or HTTP client implementation were created.
 
 ### TDD verification
 
-Implemented and verified:
+No TDD implementation exercise was required during Day 6 because no application code was changed.
 
-**StockNotFoundError:**
+The learning checks covered:
 
-- Custom exception can be raised.
-- Exception message is verified.
-- Structured error code is verified.
-- Stock symbol attribute is verified.
-
-**StockResource:**
-
-- Resource opens and closes during normal execution.
-- Resource cleanup occurs when an exception is raised.
-- Exceptions propagate instead of being suppressed.
-
-**Configuration and logging:**
-
-- Default environment is `development`.
-- Configured environment is returned correctly.
-- Invalid environment values are rejected.
-- Invalid configuration is logged at ERROR level.
-
-**Final full project test suite: 24 passed in 1.01s.**
+- HTTP headers: 4/4 correct.
+- Request-body exercise: Correctly identified the request body as the location of the stock symbol.
+- Final Day 6 assessment: 5/5 correct.
+- AREDVI watchlist request/response exercise: Correctly identified POST, the JSON request body, application/json, 201 Created and a JSON response body.
 
 ### Dependency setup
 
+- No dependency changes were required during Day 6.
 - Pydantic remains configured as a runtime dependency in `pyproject.toml`.
 - Project remains installed in editable mode.
-- Verified Python, pytest and Pydantic environment.
 
 ### Git status
 
 - Current branch: `master`.
-- Local branch is up to date with `origin/master`.
-- Latest commit: `d2fa88b Complete Day 4 Pydantic validation and data contracts`.
-- Day 5 implementation and tests verified locally.
-- Six Day 5 implementation and test files are currently untracked.
-- Day 5 commit and remote push: Pending.
-- Documentation updates must be reviewed and staged together with the Day 5 implementation and tests.
+- Latest verified commit: `9850fdb Complete Day 5 exception handling and configuration`.
+- Local branch was up to date with `origin/master` at that commit.
+- Two personal changes were present and must remain untouched:
+  - Modified: `docs/daywiseprompt/Day2Prompt.md`
+  - Untracked: `docs/daywiseprompt/MissingStatusCodeWithHarry`
+- No Day 6 application code was created.
+- Recheck Git status before staging or committing documentation changes.
+- Do not claim a commit or push without fresh terminal verification.
 
 ### Next session
 
-Start Day 6 — HTTP Client/Server Model, HTTP Request/Response Lifecycle, Methods, Status Codes, Headers, Cookies, Request/Response Bodies and Content Types using the approved `EXECUTION_PLAN.md`.
+Start Day 7 — REST Resource Design, URI Structure, HTTP Methods and Semantics, Status-Code Selection, API Contracts and Review of the Frozen 41-Operation API Inventory using the approved `EXECUTION_PLAN.md`.
 
-Do not repeat Day 1–5 topics unnecessarily. Build on the existing Python, Pydantic, exception handling, configuration and testing foundations.
+Day 7 scope:
+
+- Understand REST resource design.
+- Learn URI structure and resource-oriented naming.
+- Apply HTTP methods and their semantics to resources.
+- Select appropriate HTTP status codes for API outcomes.
+- Understand API request and response contracts.
+- Review the complete frozen 41-operation public REST API inventory from `ROADMAP.md`.
+- Document and verify the approved operations without adding or changing public endpoints.
+
+Expected evidence: a reviewed API contract inventory containing exactly the 41 approved public REST operations, with no added operations.
+
+Do not jump ahead into FastAPI application implementation. FastAPI application lifecycle, entry point and initial routers are scheduled for Day 8.
+
+Do not repeat Day 1–6 topics unnecessarily. Build on the existing Python, Pydantic, exception handling, configuration, testing and HTTP fundamentals.
 
 ### Development rules
 
 - Follow the 100-session execution plan.
 - Use TDD for implementation.
 - Explain architecture, responsibilities, inputs, outputs, state, contracts and failure behaviour.
-- Verify changes through automated tests.
+- Verify changes through automated tests where implementation requires them.
 - Update `BUILD_LOG.md` and `HANDOFF.md` after each session.
-- Maintain the approved architecture and API scope.
-- Distinguish implemented, tested, committed, pushed and deployed work.
+- Maintain the approved architecture and fixed 41-operation public API scope.
+- Distinguish learned, implemented, tested, committed, pushed and deployed work.
 - Do not mark a session complete until its deliverables are verified.

@@ -362,4 +362,68 @@ The `StockResource` context manager is an educational implementation and is not 
 
 ### Next session
 
-Day 6 — HTTP Client/Server Model, HTTP Request/Response Lifecycle, Methods, Status Codes, Headers, Cookies, Request/Response Bodies and Content Types.
+Day 7 — REST Resource Design, URI Structure, HTTP Method Semantics, Status-Code Selection, API Contracts and Review of the Frozen 41-Operation API Inventory.
+
+---
+
+## Day 6 — HTTP Client/Server Model, Request/Response Lifecycle, Methods, Status Codes, Headers, Cookies, Request/Response Bodies and Content Types
+
+**Date:** December 29, 2026  
+**Status:** Completed
+
+### Learning completed
+
+- Understood HTTP as a communication protocol between clients and servers.
+- Identified HTTP clients, including browsers, React applications, Postman and other applications.
+- Understood that HTTP communication is independent of the programming language or backend framework.
+- Learned the HTTP request/response lifecycle:
+  - Client creates and sends a request.
+  - Server receives and processes the request.
+  - Backend executes the required application logic.
+  - Server creates and sends an HTTP response.
+  - Client processes the response.
+- Understood that HTTP is stateless by default and each request is independent.
+- Learned the purpose and semantics of HTTP methods: GET, POST, PUT, PATCH and DELETE.
+- Learned HTTP status-code classes and common status codes: 200, 201, 204, 400, 401, 403, 404, 409, 422, 500, 502, 503 and 504.
+- Understood HTTP headers as request/response metadata.
+- Learned the purpose of Accept, Content-Type, Authorization, Cache-Control and User-Agent.
+- Learned how browser cookies can carry session information between requests.
+- Understood the HttpOnly, Secure and SameSite cookie attributes.
+- Learned the difference between request bodies and response bodies.
+- Learned common content types, including application/json, text/plain, text/html, image/png and application/pdf.
+- Understood the distinction between Accept (the response format the client can accept) and Content-Type (the format of the body being sent).
+
+### Implementation completed
+
+No application code changes were required during Day 6. The session focused on HTTP fundamentals, request/response examples and conceptual exercises before REST API design and FastAPI implementation.
+
+### TDD exercises
+
+No TDD implementation exercise was required during Day 6 because no application code was changed.
+
+### Verification results
+
+- HTTP headers knowledge check: **4/4 correct**
+- HTTP request-body exercise: Correctly identified the request body as the location of the stock symbol.
+- HTTP content-type and request/response concepts: Covered.
+- Final Day 6 assessment: **5/5 correct**
+- AREDVI watchlist request/response exercise:
+  - HTTP method: POST
+  - Request body: JSON containing the stock symbol
+  - Content-Type: application/json
+  - Successful creation status: 201 Created
+  - Response body: JSON confirmation
+
+No automated test run was required because no application code changed.
+
+### Key learning
+
+Established the HTTP communication foundation needed before designing REST resources and implementing FastAPI endpoints. Understood how clients and servers exchange requests and responses, how methods and status codes express operation semantics and outcomes, and how headers, cookies and bodies carry metadata, session information and data.
+
+### Outstanding issues
+
+No issues identified within the verified Day 6 learning scope.
+
+### Next session
+
+Day 7 — REST resource design; URI structure; HTTP methods and semantics; status-code selection; API contracts; review of the frozen 41-operation API inventory. The expected outcome is a reviewed API contract inventory with no added operations.

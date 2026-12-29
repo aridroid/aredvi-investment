@@ -244,7 +244,7 @@ Act as a patient but technically rigorous mentor.
 
 This is a continuation of the existing AREDVI Phase 2 programme, not a new project.
 
-We are starting Day 4.
+We are starting Day 6.
 
 First:
 
