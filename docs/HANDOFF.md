@@ -1,29 +1,29 @@
-## Latest Session: Day 6 — December 29, 2026
+## Latest Session: Day 7 — December 30, 2026
 
 ### Completed
 
-- Learned HTTP as a communication protocol between clients and servers.
-- Identified HTTP clients, including browsers, React applications, Postman and other applications.
-- Understood that HTTP communication is independent of the programming language or backend framework.
-- Learned the HTTP request/response lifecycle:
-  - Client creates and sends a request.
-  - Server receives and processes the request.
-  - Backend executes the required application logic.
-  - Server creates and sends an HTTP response.
-  - Client processes the response.
-- Understood that HTTP is stateless by default and each request is independent.
-- Learned the purpose and semantics of HTTP methods: GET, POST, PUT, PATCH and DELETE.
-- Learned HTTP status-code classes and common status codes: 200, 201, 204, 400, 401, 403, 404, 409, 422, 500, 502, 503 and 504.
-- Understood HTTP headers as request/response metadata.
-- Learned the purpose of Accept, Content-Type, Authorization, Cache-Control and User-Agent.
-- Learned how browser cookies can carry session information between requests.
-- Understood the HttpOnly, Secure and SameSite cookie attributes.
-- Learned the difference between request bodies and response bodies.
-- Learned common content types, including application/json, text/plain, text/html, image/png and application/pdf.
-- Understood the distinction between Accept (the response format the client can accept) and Content-Type (the format of the body being sent).
-- Completed the HTTP headers knowledge check: **4/4 correct**.
-- Completed the final Day 6 assessment: **5/5 correct**.
-- Completed an AREDVI watchlist request/response exercise using POST, a JSON request body, application/json and 201 Created.
+- Understood REST resource-oriented API design.
+- Learned how URIs identify resources and HTTP methods express operations on those resources.
+- Understood collection and individual resource endpoints.
+- Learned nested resource design and resource relationships.
+- Understood why REST endpoints should use resource-oriented nouns rather than action-oriented verbs.
+- Learned the difference between path parameters and query parameters.
+- Learned HTTP method semantics: GET, POST, PUT, PATCH and DELETE.
+- Understood safe and idempotent HTTP methods.
+- Learned appropriate HTTP status-code selection for successful operations and common errors.
+- Understood API request and response contracts.
+- Reviewed the responsibilities of authentication and user-profile endpoints.
+- Reviewed stock, company and market-data endpoints.
+- Reviewed research and evidence endpoints.
+- Reviewed AI assistant and conversation endpoints.
+- Reviewed watchlist endpoints.
+- Reviewed administration and ingestion endpoints.
+- Understood the distinction between application liveness and readiness checks.
+- Reviewed the approved public API inventory and confirmed its 41-operation scope.
+- Created `docs/api/API_CONTRACT_INVENTORY.md`.
+- Documented all 41 approved API operations across the 10 API domains.
+- Verified that all 41 HTTP method and URI combinations match the approved inventory in `ROADMAP.md`.
+- Confirmed that no additional public API operations were introduced.
 
 ### Current project structure
 
@@ -49,6 +49,9 @@ aredvi-investment/
 │   │   ├── test_context_managers.py
 │   │   └── test_config.py
 │   └── integration/
+├── docs/
+│   └── api/
+│       └── API_CONTRACT_INVENTORY.md
 ├── pyproject.toml
 ├── requirements-dev.txt
 └── .gitignore
@@ -68,62 +71,78 @@ aredvi-investment/
 24 passed in 1.01s
 ```
 
-Day 6 did not change application code, so no new automated test run was required. The result above is the last recorded full project test run from Day 5.
+Day 7 did not change application code, so no new automated test run was required. The result above is the last recorded full project test run from Day 5.
 
 ### Important implementation
 
-No application code was added or changed during Day 6.
+No application code was added or changed during Day 7.
 
-Day 6 was a conceptual HTTP fundamentals session supported by request/response examples, knowledge checks and an AREDVI watchlist exercise. No FastAPI routes or HTTP client implementation were created.
+Created the API documentation file:
+
+`docs/api/API_CONTRACT_INVENTORY.md`
+
+The document records all 41 approved public REST API operations, including their HTTP methods, URIs and purposes.
+
+No FastAPI routes, application entry point or HTTP client implementation were created.
+
+The detailed request and response schemas, validation rules and error contracts remain part of the subsequent API contract and implementation work.
 
 ### TDD verification
 
-No TDD implementation exercise was required during Day 6 because no application code was changed.
+No TDD implementation exercise was required during Day 7 because no application code was changed.
 
-The learning checks covered:
+The verification focused on the API inventory:
 
-- HTTP headers: 4/4 correct.
-- Request-body exercise: Correctly identified the request body as the location of the stock symbol.
-- Final Day 6 assessment: 5/5 correct.
-- AREDVI watchlist request/response exercise: Correctly identified POST, the JSON request body, application/json, 201 Created and a JSON response body.
+- Number of documented API operations: 41.
+- Number of approved API operations in `ROADMAP.md`: 41.
+- First operation: `GET /health`.
+- Last operation: `GET /admin/ingestion/jobs/{job_id}`.
+- Exact HTTP method and URI comparison: Successful.
+- Operation ordering comparison: Successful.
+- First mismatch: None.
+- Additional public API operations introduced: None.
+
+No automated application test run was required because no application code changed.
 
 ### Dependency setup
 
-- No dependency changes were required during Day 6.
+- No dependency changes were required during Day 7.
 - Pydantic remains configured as a runtime dependency in `pyproject.toml`.
 - Project remains installed in editable mode.
 
 ### Git status
 
-- Current branch: `master`.
-- Latest verified commit: `9850fdb Complete Day 5 exception handling and configuration`.
-- Local branch was up to date with `origin/master` at that commit.
-- Two personal changes were present and must remain untouched:
+- Current branch at the last terminal verification: `master`.
+- Latest verified commit: `1f08868 Day 6 learning completed, no hands on task added, only buildlog and handoff updated`.
+- Local branch was up to date with `origin/master` at that verification.
+- One personal modification was present and must remain untouched:
   - Modified: `docs/daywiseprompt/Day2Prompt.md`
-  - Untracked: `docs/daywiseprompt/MissingStatusCodeWithHarry`
-- No Day 6 application code was created.
+- Day 7 documentation changes have been made after that Git verification.
 - Recheck Git status before staging or committing documentation changes.
+- Stage only the approved Day 7 project documentation files.
+- Do not stage or modify personal learning files.
 - Do not claim a commit or push without fresh terminal verification.
 
 ### Next session
 
-Start Day 7 — REST Resource Design, URI Structure, HTTP Methods and Semantics, Status-Code Selection, API Contracts and Review of the Frozen 41-Operation API Inventory using the approved `EXECUTION_PLAN.md`.
+Start Day 8 — FastAPI Application Lifecycle, Application Entry Point, Router Organisation, Path Parameters, Query Parameters and Request Bodies using the approved `EXECUTION_PLAN.md`.
 
-Day 7 scope:
+Day 8 scope:
 
-- Understand REST resource design.
-- Learn URI structure and resource-oriented naming.
-- Apply HTTP methods and their semantics to resources.
-- Select appropriate HTTP status codes for API outcomes.
-- Understand API request and response contracts.
-- Review the complete frozen 41-operation public REST API inventory from `ROADMAP.md`.
-- Document and verify the approved operations without adding or changing public endpoints.
+- Understand the role of FastAPI in the AREDVI backend architecture.
+- Understand the FastAPI application lifecycle.
+- Learn the purpose of the application entry point.
+- Understand how routers organise API endpoints.
+- Learn how path parameters are declared and validated.
+- Learn how query parameters are declared and validated.
+- Understand how request bodies are received by FastAPI.
+- Connect the REST API design from Day 7 with the FastAPI implementation structure.
 
-Expected evidence: a reviewed API contract inventory containing exactly the 41 approved public REST operations, with no added operations.
+Expected evidence: a basic FastAPI application entry point and initial router structure, implemented and verified according to the Day 8 execution plan.
 
-Do not jump ahead into FastAPI application implementation. FastAPI application lifecycle, entry point and initial routers are scheduled for Day 8.
+Do not jump ahead into the complete implementation of all 41 API operations. Follow the planned implementation sequence.
 
-Do not repeat Day 1–6 topics unnecessarily. Build on the existing Python, Pydantic, exception handling, configuration, testing and HTTP fundamentals.
+Do not repeat Day 1–7 topics unnecessarily. Build on the existing Python, Pydantic, exception handling, configuration, testing, HTTP and REST API fundamentals.
 
 ### Development rules
 

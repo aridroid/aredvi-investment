@@ -424,6 +424,74 @@ Established the HTTP communication foundation needed before designing REST resou
 
 No issues identified within the verified Day 6 learning scope.
 
+---
+
+## Day 7 — REST Resource Design, URI Structure, HTTP Method Semantics, Status Codes and API Contracts
+
+**Date:** December 30, 2026  
+**Status:** Completed
+
+### Learning completed
+
+- Understood REST resource-oriented API design.
+- Learned how URIs identify resources and HTTP methods express operations on those resources.
+- Understood collection and individual resource endpoints.
+- Learned nested resource design and resource relationships.
+- Understood why REST endpoints should use resource-oriented nouns rather than action-oriented verbs.
+- Learned the difference between path parameters and query parameters.
+- Reviewed HTTP method semantics: GET, POST, PUT, PATCH and DELETE.
+- Understood safe and idempotent HTTP methods.
+- Learned appropriate HTTP status-code selection for successful operations and common errors.
+- Understood API request and response contracts.
+- Reviewed the responsibilities of authentication and user-profile endpoints.
+- Reviewed stock, company and market-data endpoints.
+- Reviewed research and evidence endpoints.
+- Reviewed AI assistant and conversation endpoints.
+- Reviewed watchlist endpoints.
+- Reviewed administration and ingestion endpoints.
+- Understood the distinction between application liveness and readiness checks.
+- Reviewed the approved public API inventory and confirmed its 41-operation scope.
+
+### Implementation completed
+
+1. Created the API documentation directory:
+   - `docs/api/`
+2. Created `docs/api/API_CONTRACT_INVENTORY.md`.
+3. Documented all 41 approved API operations across the 10 API domains.
+4. Recorded each operation's HTTP method, URI and purpose.
+5. Maintained the approved API scope without introducing additional public operations.
+
+### TDD exercises
+
+No TDD implementation exercise was required during Day 7 because no application code was changed.
+
+The session focused on REST API design, HTTP semantics and documentation of the approved API inventory.
+
+### Verification results
+
+- Number of documented API operations: **41**
+- Number of approved API operations in `ROADMAP.md`: **41**
+- First operation: `GET /health`
+- Last operation: `GET /admin/ingestion/jobs/{job_id}`
+- Exact HTTP method and URI comparison against `ROADMAP.md`: **Successful**
+- Operation ordering comparison: **Successful**
+- First mismatch: None
+- Additional public API operations introduced: **None**
+
+No automated application test run was required because no application code changed.
+
+### Key learning
+
+Established the REST API design foundation for AREDVI Phase 2. Understood how resources, URI structures, HTTP methods, status codes and request/response contracts work together to define a consistent API.
+
+Reviewed and documented the approved 41-operation API inventory, maintaining the existing product scope before beginning FastAPI implementation.
+
+### Outstanding issues
+
+No issues identified within the verified Day 7 learning and API inventory scope.
+
+The detailed request and response schemas, validation rules and error contracts will be defined during the subsequent API contract and implementation work.
+
 ### Next session
 
-Day 7 — REST resource design; URI structure; HTTP methods and semantics; status-code selection; API contracts; review of the frozen 41-operation API inventory. The expected outcome is a reviewed API contract inventory with no added operations.
+Day 8 — FastAPI application lifecycle, application entry point, router organisation, path parameters, query parameters and request bodies.
